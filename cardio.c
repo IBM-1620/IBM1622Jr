@@ -2,15 +2,16 @@
 //
 //  cardio.c - card i/o
 //
-//  IBM 1620 Jr Project, Computer History Museum, 2017-2026
+//  IBM 1620 Jr Project, Computer History Museum, 2017-2027
 //
 //  To recreate the experience (visual, auditory, tactile, visceral) of running historic software on a 1960s-era
 //  computer.
 //
-//    Dave Babcock  - project lead, software, website
+//    Dave Babcock  - project lead, simulator, firmware, software, website
 //   David Brock    - CHM sponsor
 //   Steve Casner   - hardware, software
 //     Joe Fredrick - hardware, firmware
+//    Paul Kimpel   - simulator, website
 //     Len Shustek  - CHM advisor
 //     Dag Spicer   - CHM advisor
 //   David Wise     - IBM 1620 expert
@@ -319,6 +320,13 @@ void ReadCard(int type) {
     cnt = read(readerFile, buf, 128);
     (void)close(readerFile);
     (void)umount(readerMount);
+
+    if (cnt < 0) {
+        printf("ReadCard read error = %s\n", strerror(errno));
+        readerStatus = STATUS_CHECK;
+        SendChar(STATUS_READER_CHECK);
+        return;
+    }
 
     if (cnt == 0) {
         readerStatus = STATUS_NOT_READY;

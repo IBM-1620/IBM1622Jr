@@ -2,15 +2,16 @@
 //
 //  data.c - global data
 //
-//  IBM 1620 Jr Project, Computer History Museum, 2017-2026
+//  IBM 1620 Jr Project, Computer History Museum, 2017-2027
 //
 //  To recreate the experience (visual, auditory, tactile, visceral) of running historic software on a 1960s-era
 //  computer.
 //
-//    Dave Babcock  - project lead, software, website
+//    Dave Babcock  - project lead, simulator, firmware, software, website
 //   David Brock    - CHM sponsor
 //   Steve Casner   - hardware, software
 //     Joe Fredrick - hardware, firmware
+//    Paul Kimpel   - simulator, website
 //     Len Shustek  - CHM advisor
 //     Dag Spicer   - CHM advisor
 //   David Wise     - IBM 1620 expert
@@ -316,6 +317,12 @@ struct item_struct items[SELECT_MAX_ENTRIES];
 
 
 // =================================  Card I/O Data  =================================
+
+#if !defined(READER_USB) || !defined(PUNCH_USB)
+#error "Define READER_USB and PUNCH_USB (USB_UL, USB_UR, USB_LL or USB_LR)"
+#elif READER_USB == PUNCH_USB
+#error "READER_USB and PUNCH_USB must be different ports"
+#endif
 
 #if READER_USB == USB_UL
 const char readerDev[] = "/dev/disk/by-path/platform-3f980000.usb-usb-0:1.1.2:1.0-scsi-0:0:0:0-part1";
